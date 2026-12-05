@@ -10,7 +10,13 @@ load_dotenv()
 # CONNECT TO GROQ AI
 # ─────────────────────────────────────────
 
-client = Groq(api_key=os.getenv("GEMINI_API_KEY"))
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY is missing from the .env file")
+
+client = Groq(api_key=GROQ_API_KEY)
+
 
 
 # ─────────────────────────────────────────
@@ -90,7 +96,7 @@ def analyze_candidate(candidate_data: dict) -> dict:
             print(f"  Sending to Groq AI... (attempt {attempt + 1})")
 
             response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
                 messages=[
                     {
                         "role": "system",
